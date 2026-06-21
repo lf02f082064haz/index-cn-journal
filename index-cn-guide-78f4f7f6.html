@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识索引 · 500彩票网官方 资料整理库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fff3e0 0%, #fce4b8 40%, #fde6c0 80%, #f9d9a4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            color: #3d2e1a;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 目录感卡片网格 */
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: #fffcf7;
+            border-radius: 28px;
+            padding: 1.8rem 1.6rem 2rem;
+            box-shadow: 0 8px 24px rgba(200, 140, 60, 0.12), 0 2px 6px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+            border: 1px solid rgba(255, 220, 160, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(190, 120, 40, 0.16);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: #7a541e;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #4f3c22;
+            margin-bottom: 0.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        .card ul li::before {
+            content: "·";
+            font-weight: 700;
+            margin-right: 0.5rem;
+            color: #c4873e;
+        }
+
+        /* hero 区域 */
+        .hero {
+            text-align: center;
+            padding: 1rem 0 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            color: #4f3516;
+            background: linear-gradient(120deg, #7a541e, #b47b34);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .subhead {
+            font-size: 1.1rem;
+            color: #6d4f25;
+            background: rgba(255, 220, 160, 0.25);
+            display: inline-block;
+            padding: 0.2rem 1.4rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 1rem auto 0.2rem;
+            font-size: 1rem;
+            color: #4f3e28;
+        }
+
+        /* 说明区 + 提示区 双栏 */
+        .info-split {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.2rem 0 1.5rem;
+        }
+
+        .info-split > * {
+            flex: 1 1 260px;
+            background: #fffcf7;
+            border-radius: 28px;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 4px 14px rgba(160, 110, 40, 0.08);
+            border: 1px solid #f7e4ca;
+        }
+
+        .info-box h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5d421c;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0d5b0;
+            padding-bottom: 0.4rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        .tip-box {
+            background: #fffbf0;
+            border-left: 5px solid #dba567;
+        }
+
+        .tip-box strong {
+            color: #7f5b28;
+        }
+
+        /* 链接按钮感——嵌入在段落中 */
+        .inline-link {
+            color: #935f1e;
+            font-weight: 500;
+            text-decoration: none;
+            background: #faeedb;
+            padding: 0.1rem 0.9rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            border: 1px solid #eac28e;
+            display: inline-block;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .inline-link:hover {
+            background: #f2dbb9;
+            border-color: #c4873e;
+            box-shadow: 0 2px 8px rgba(190, 120, 40, 0.2);
+            transform: scale(1.02);
+        }
+
+        /* 相关信息区 */
+        .related-area {
+            margin: 2.5rem 0 1.8rem;
+            background: rgba(255, 245, 225, 0.5);
+            border-radius: 32px;
+            padding: 1.8rem 2rem;
+            backdrop-filter: blur(2px);
+            border: 1px solid #eddcc0;
+        }
+
+        .related-area h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5d421c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .related-item {
+            background: #fffcf7;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            border: 1px solid #ebd5b6;
+            transition: background 0.2s;
+        }
+
+        .related-item:hover {
+            background: #faf1e3;
+        }
+
+        .related-item .tag {
+            font-weight: 500;
+            color: #7a541e;
+        }
+
+        .related-item p {
+            font-size: 0.9rem;
+            color: #5d4a2e;
+            margin-top: 0.2rem;
+        }
+
+        /* faq 摘要 */
+        .faq-mini {
+            margin: 2rem 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .faq-mini details {
+            flex: 1 1 220px;
+            background: #fffcf7;
+            border-radius: 24px;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #edd3b0;
+            transition: all 0.2s;
+        }
+
+        .faq-mini summary {
+            font-weight: 500;
+            color: #5d421c;
+            cursor: pointer;
+            padding: 0.2rem 0;
+        }
+
+        .faq-mini details p {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #4f3c22;
+        }
+
+        /* footer 装饰 */
+        .foot-note {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-size: 0.85rem;
+            color: #7a643e;
+            border-top: 1px solid #e6cfaf;
+            padding-top: 1.5rem;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.9rem; }
+            .card { padding: 1.5rem; }
+            .info-split > * { padding: 1.3rem; }
+            .related-area { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- hero 区 -->
+    <div class="hero">
+        <h1>📚 资料索引 · 知识库</h1>
+        <div class="subhead">围绕 500彩票网官方 的信息整理</div>
+        <p>从信息检索与归档的角度，将常用资料、说明与提示汇总在一起。这里不是产品页，更像一个案头卡片夹——<br>方便随时翻阅、对照、参考。</p>
+    </div>
+
+    <!-- 目录感网格：特点 + 场景 + 注意事项 -->
+    <div class="directory-grid">
+        <div class="card">
+            <h3>📌 资料特点</h3>
+            <ul>
+                <li>内容基于公开可查的信息整理</li>
+                <li>侧重索引结构与归类逻辑</li>
+                <li>不包含实时数据或动态报价</li>
+                <li>适合作为知识库入口使用</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>📂 常见场景</h3>
+            <ul>
+                <li>需要回顾某项说明时快速定位</li>
+                <li>了解平台服务的基本轮廓</li>
+                <li>对比不同渠道的归档资料</li>
+                <li>作为笔记或收藏夹的补充</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>⚙️ 使用提示</h3>
+            <ul>
+                <li>资料更新频率不定，以最终来源为准</li>
+                <li>建议搭配官方渠道交叉核对</li>
+                <li>部分条目仅为摘要，详情需进一步查阅</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 说明区 + 提示区 并排 -->
+    <div class="info-split">
+        <div class="info-box">
+            <h2>📖 说明区</h2>
+            <p>本页内容整理自长期关注与日常收集，以知识库的形式呈现。所有条目均指向公开信息，不包含任何非公开或推测内容。</p>
+            <p>如果你需要查找关于 <a href="https://index-cn-500.com" class="inline-link">500彩票网官方</a> 的基础资料、功能说明或常见概念，这个索引页可以帮你节省一点翻找的时间。</p>
+            <p style="margin-top: 0.8rem; font-style: italic; color: #7a643e;">—— 保持简洁，只做索引。</p>
+        </div>
+        <div class="info-box tip-box">
+            <h2>💡 提示区</h2>
+            <p><strong>·</strong> 建议将本页加入书签，作为知识库的快速入口。</p>
+            <p><strong>·</strong> 每个卡片代表一个资料维度，可以按需深挖。</p>
+            <p><strong>·</strong> 如果你关注的是特定功能或版本变更，不妨直接访问 <a href="https://index-cn-500.com" class="inline-link">500彩票网官方</a> 获取最新公告。</p>
+            <p><strong>·</strong> 资料整理的原则：可溯源、不模糊、不夸大。</p>
+        </div>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div class="related-area">
+        <h2>🔗 相关信息区</h2>
+        <div class="related-grid">
+            <div class="related-item">
+                <span class="tag">📋 平台服务概述</span>
+                <p>彩票信息展示、账户管理、历史查询等基础模块说明。</p>
+            </div>
+            <div class="related-item">
+                <span class="tag">🧾 使用须知</span>
+                <p>包含用户协议摘要、合规提示与责任声明。</p>
+            </div>
+            <div class="related-item">
+                <span class="tag">📅 更新记录</span>
+                <p>归纳近期功能调整与资料更新节点。</p>
+            </div>
+            <div class="related-item">
+                <span class="tag">📎 相关链接</span>
+                <p>指向公开帮助中心、公告栏及官方介绍页。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <details>
+            <summary>❓ 这个页面是官方页面吗？</summary>
+            <p>不是。这是一个个人整理的资料索引页，用于快速查阅与 <a href="https://index-cn-500.com" class="inline-link">500彩票网官方</a> 相关的公开信息。</p>
+        </details>
+        <details>
+            <summary>📌 为什么强调知识库入口？</summary>
+            <p>因为很多信息分散在不同地方，这里尝试用卡片+目录的形式整合起来，方便对照和回顾。</p>
+        </details>
+        <details>
+            <summary>🔄 资料会定期更新吗？</summary>
+            <p>不定期。主要依据公开渠道的变化而调整，建议以官方发布为准。</p>
+        </details>
+    </div>
+
+    <!-- 底部 -->
+    <div class="foot-note">
+        📂 资料索引 · 内容仅供参考 · 具体信息请以 <a href="https://index-cn-500.com" class="inline-link" style="background: transparent; border: none; padding: 0 0.2rem; font-weight: 600;">500彩票网官方</a> 为准
+    </div>
+
+</div>
+</body>
+</html>
